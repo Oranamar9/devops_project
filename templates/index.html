@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Weather Forecast</h1>
+            <p>Get your 7-day forecast instantly</p>
+        </header>
+
+        <section class="search-section">
+            <form method="POST">
+                <input type="text" name="city" autofocus placeholder="Enter city name (e.g. London)" required>
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        {% if weather %}
+        <section class="results-section">
+            <div class="location-header">
+                <h2>{{ city }} {{ country }}</h2>
+            </div>
+
+            <div class="forecast-grid">
+                {% for i in range (0,7) %}
+                <div class="forecast-card">
+                    <p class="date">{{ weather[0][i] }}</p>
+                    <div class="temps">
+                        <span class="max">{{ weather[2][i] }}°</span>
+                        <span class="min">{{ weather[1][i] }}°</span>
+                        <span class="hum">{{ weather[3][i] }}%</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% elif request.method == 'POST' %}
+        <div class="error-msg">
+            <p>Somthing went wrong. Please try again.</p>
+        </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>

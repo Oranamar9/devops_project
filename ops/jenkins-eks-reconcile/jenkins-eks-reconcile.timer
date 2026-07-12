@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically reconcile Jenkins Kubernetes cloud with EKS
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=30s
+Unit=jenkins-eks-reconcile.service
+
+[Install]
+WantedBy=timers.target

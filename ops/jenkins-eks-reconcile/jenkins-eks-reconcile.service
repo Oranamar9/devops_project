@@ -1,0 +1,8 @@
+[Unit]
+Description=Reconcile Jenkins Kubernetes cloud endpoint/token with EKS (via SSM)
+Wants=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/jenkins-eks-reconcile.sh
